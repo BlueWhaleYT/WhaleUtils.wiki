@@ -1,5 +1,3 @@
-# File Management
-
 One of the useful module `file-management` helps you manage and handle files easier. There are two main types in this module.
 
 - `FileUtils`: the basic file management, not recommended for Android 11+
