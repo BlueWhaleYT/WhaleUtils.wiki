@@ -33,7 +33,7 @@ SAFUtils saf = new SAFUtils(this);
 
 Display the real file path of given Uri
 
-```kotlin
+```kt
 // Kotlin
 // for file
 val path = uri.toRealFilePath()
@@ -55,7 +55,7 @@ String path = FileExtKt.toRealFilePathFromDocumentTree(uri);
 
 Ask to grant All File Access permission
 
-```kotlin
+```kt
 // Kotlin
 if (saf.isGrantedExternalStorageAccess()) {
     // actions to do when the permission is granted
@@ -71,7 +71,7 @@ if (saf.isGrantedExternalStorageAccess()) {
 
 Set permanent access
 
-```kotlin
+```kt
 override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent) {
     super.onActivityResult(requestCode, resultCode, data)
     saf.setPermanentAccess(data)
@@ -89,7 +89,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 Select a file and do actions
 
-```kotlin
+```kt
 // Kotlin
 val intent = saf.intentOpenDocument
 saf.registerActivityResultLauncher(this) { uri ->
@@ -104,4 +104,16 @@ saf.registerActivityResultLauncher(this, uri -> {
     // actions to do after selected file
     return null;
 }).launch(intent);
+```
+
+List directories
+
+```kt
+// Kotlin
+val files = saf.listDirectories(uri)
+```
+
+```java
+// Java
+List<DocumentFile> files = saf.listDirectories(uri, filter -> null);
 ```
