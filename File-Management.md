@@ -22,6 +22,12 @@ val saf = SAFUtils(this)
 
 ## Examples
 
+### Basic
+
+coming soon...
+
+### Storage Access Framework (SAF)
+
 Ask to grant All File Access permission
 
 ```kotlin
