@@ -117,3 +117,17 @@ val files = saf.listDirectories(uri)
 // Java
 List<DocumentFile> files = saf.listDirectories(uri, filter -> null);
 ```
+
+List directories with filter e.g. list only files
+
+you can also use `saf.listOnlyFiles(uri)`.
+
+```kt
+// Kotlin
+val files = saf.listDirectories(uri) { it.isFile }
+```
+
+```java
+// Java
+List<DocumentFile> files = saf.listDirectories(uri, DocumentFile::isFile);
+```
