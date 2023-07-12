@@ -1,3 +1,5 @@
+# Get Started
+
 ## Add JitPack repository
 
 In your root `build.gradle`
@@ -25,3 +27,14 @@ In your module `build.gradle`
 ```kotlin
 implementation("com.github.BlueWhaleYT:<MODULE_NAME>:<MODULE_VERSION>")
 ```
+
+# Available modules
+
+## Regular
+
+- `common`
+- `file-management`
+
+## Jetpack Compose
+
+- `compose-common`
