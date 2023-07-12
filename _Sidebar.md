@@ -1,2 +1,2 @@
-API Documentation
+# API Documentation
 https://whaleutils.netlify.app/docs
