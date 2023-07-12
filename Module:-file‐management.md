@@ -16,24 +16,57 @@ Remember permissions are required to be set in `AndroidManifest.xml`.
 Before starting to use the utils, please first declare the instances in your program.
 
 ```kt
+// Kotlin
 val file = FileUtils(this) // optional
 val saf = SAFUtils(this)
+```
+
+```java
+// Java
+FileUtils file = new FileUtils(this);
+SAFUtils saf = new SAFUtils(this);
 ```
 
 ## Examples
 
 ### Basic
 
-coming soon...
+Display the real file path of given Uri
+
+```kotlin
+// Kotlin
+// for file
+val path = uri.toRealFilePath()
+
+// for directory (from document tree)
+val path = uri.toRealFilePathFromDocumentTree()
+```
+
+```java
+// Java
+// for file
+String path = FileExtKt.toRealFilePath(uri);
+
+// for directory (from document tree)
+String path = FileExtKt.toRealFilePathFromDocumentTree(uri);
+```
 
 ### Storage Access Framework (SAF)
 
 Ask to grant All File Access permission
 
 ```kotlin
+// Kotlin
 if (saf.isGrantedExternalStorageAccess()) {
-    // Do stuff here if permission is granted
+    // actions to do when the permission is granted
 } else saf.requestAllFileAccess()
+```
+
+```java
+// Java
+if (saf.isGrantedExternalStorageAccess()) {
+    // actions to do when the permission is granted
+} else saf.requestAllFileAccess(true)
 ```
 
 Set permanent access
@@ -45,13 +78,22 @@ override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent) {
 }
 ```
 
-Select a file and display the real path of the uri.
+```java
+// Java
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    saf.setPermanentAccess(data);
+}
+```
+
+Select a file and do actions
 
 ```kotlin
 // Kotlin
 val intent = saf.intentOpenDocument
 saf.registerActivityResultLauncher(this) { uri ->
-    textview.text = uri.toRealFilePath().toString()
+    // actions to do after selected file
 }.launch(intent)
 ```
 
@@ -59,13 +101,7 @@ saf.registerActivityResultLauncher(this) { uri ->
 // Java
 Intent intent = saf.getIntentOpenDocument();
 saf.registerActivityResultLauncher(this, uri -> {
-    textview.setText(FileExtKt.toRealFilePath(uri).toString());
+    // actions to do after selected file
     return null;
 }).launch(intent);
 ```
-
-> Note: if you want to select a folder/directory instead of a file, change them as follows:
->
-> `intentOpenDocument` -> `intentOpenDocumentTree`
->
-> `toRealFilePath()` -> `toRealFilePathFromDocumentTree()`
