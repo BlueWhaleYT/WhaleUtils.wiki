@@ -17,13 +17,13 @@ Before starting to use the utils, please first declare the instances in your pro
 
 ```kt
 // Kotlin
-val file = FileUtils(this) // optional
+val file = FileUtils() // optional
 val saf = SAFUtils(this)
 ```
 
 ```java
 // Java
-FileUtils file = new FileUtils(this);
+FileUtils file = new FileUtils();
 SAFUtils saf = new SAFUtils(this);
 ```
 
