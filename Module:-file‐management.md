@@ -145,5 +145,5 @@ val files = saf.listDirectories(uri).filter { it.isFile }
 
 ```java
 // Java
-List<DocumentFile> files = saf.listDirectories(uri).stream().filter { DocumentFile::isFile }
+List<DocumentFile> files = saf.listDirectories(uri).stream().filter(DocumentFile::isFile);
 ```
