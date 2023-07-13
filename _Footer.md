@@ -1,2 +1,5 @@
-# See available APIs
-Checkout the API Documentation https://whaleutils.netlify.app/docs/
+# API Documentation
+
+Checkout the API documentation to inspect available APIs of the library.
+
+https://whaleutils.netlify.app/docs
