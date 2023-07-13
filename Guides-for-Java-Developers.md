@@ -1,6 +1,6 @@
 ## Quick notes for Java developers
 
-To access the extensions provided by this library, you are required to integrate Kotlin to your Java projects.
+To use the APIs provided by this library, you are required to integrate Kotlin in your Java projects.
 
 ```groovy
 // build.gradle (root)
@@ -31,7 +31,7 @@ dependencies {
 Extension is mainly designated for Kotlin, however, Java can also use it after completing the Kotlin integration.
 Here's an example of using `getFileContent()` extension function from `FileExtKt`.
 
-```kotlin
+```kt
 // Kotlin
 val content = filePath.getFileContent()
 edittext.text = content
@@ -47,9 +47,13 @@ edittext.setText(content);
 
 ### Companion
 
-If you check the API documentation, you will see there is `object Companion` from Kotlin. For example:
+If you check the [API documentation](https://whaleutils.netlify.app/docs/common/com.bluewhaleyt.common.network.utils/-network-utils/-companion/index.html), you will see there is `object Companion` from Kotlin. For example:
 
-```kotlin
+```kt
+object Companion
+```
+
+```kt
 fun isNetworkConnected(context: Context): Boolean
 ```
 
@@ -71,7 +75,7 @@ In Kotlin, optional parameters in functions are supported, they are the default 
 Cursor cursor = SAFExtKt.getCursor(uri, this, null, null, null, null);
 ```
 
-```kotlin
+```kt
 // Kotlin
 val cursor = uri.getCursor(this)
 ```
