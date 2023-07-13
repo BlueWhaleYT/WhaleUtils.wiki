@@ -31,7 +31,7 @@ dependencyResolutionManagement {
 In your module `build.gradle`
 
 ```kotlin
-implementation("com.github.BlueWhaleYT:<MODULE_NAME>:<MODULE_VERSION>")
+implementation("com.github.BlueWhaleYT.WhaleUtils:<MODULE_NAME>:<MODULE_VERSION>")
 ```
 
 # Available modules
