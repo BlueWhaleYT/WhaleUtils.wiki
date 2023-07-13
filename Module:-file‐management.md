@@ -31,7 +31,9 @@ SAFUtils saf = new SAFUtils(this);
 
 ### Basic
 
-Display the real file path of given Uri
+Display the real file path of given Uri.
+
+Warning: Not recommended to abuse `toRealFilePath()` or `toRealFilePathFromDocumentTree()` for handling files. Please use `Uri` instead.
 
 ```kt
 // Kotlin
@@ -69,6 +71,8 @@ if (saf.isGrantedExternalStorageAccess()) {
 } else saf.requestAllFileAccess(true)
 ```
 
+Note: if current SDK is lower than API 30 (Android 11), the `requestAllFileAccess()` will be replaced by `requestWritePermission()`.
+
 Set permanent access
 
 ```kt
@@ -104,6 +108,18 @@ saf.registerActivityResultLauncher(this, uri -> {
     // actions to do after selected file
     return null;
 }).launch(intent);
+```
+
+List directories of external storage (`storage/emulated/0`)
+
+```kt
+// Kotlin
+val files = saf.listExternalStorage()
+```
+
+```java
+// Java
+List<DocumentFile> files = saf.listExternalStorage();
 ```
 
 List directories
