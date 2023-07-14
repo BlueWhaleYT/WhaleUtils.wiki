@@ -6,6 +6,41 @@ If you're facing technical problems while programming with APIs, feel free to st
 
 # Get Started
 
-Not yet, wait for announce
+## Add JitPack repository
 
-[![](https://jitpack.io/v/BlueWhaleYT/WhaleUtils.svg)](https://jitpack.io/#BlueWhaleYT/WhaleUtils)
+In your root `build.gradle`
+
+```groovy
+pluginManagement {
+    repositories {
+        ...
+        maven { url 'https://jitpack.io' }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        ...
+        maven { url 'https://jitpack.io' }
+    }
+}
+```
+
+## Add dependency and module
+
+In your module `build.gradle`
+
+Latest snapshot version: [![](https://jitpack.io/v/BlueWhaleYT/WhaleUtils.svg)](https://jitpack.io/#BlueWhaleYT/WhaleUtils)
+
+Latest release version: None
+
+```kt
+implementation("com.github.BlueWhaleYT.WhaleUtils:<module_name>:<version>")
+```
+
+Available modules
+
+- `common`
+- `file-management`
+
+- `compose-common`
