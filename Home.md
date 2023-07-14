@@ -7,3 +7,5 @@ If you're facing technical problems while programming with APIs, feel free to st
 # Get Started
 
 Not yet, wait for announce
+
+[![](https://jitpack.io/v/BlueWhaleYT/WhaleUtils.svg)](https://jitpack.io/#BlueWhaleYT/WhaleUtils)
