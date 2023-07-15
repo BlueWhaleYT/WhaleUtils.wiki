@@ -69,12 +69,76 @@ if (NetworkUtils.Companion.isNetworkConnected(this)) {
 
 In Kotlin, optional parameters in functions are supported, they are the default value of arguments. For example:
 
+```kt
+// Kotlin
+val cursor = uri.getCursor(this)
+```
+
 ```java
 // Java
 Cursor cursor = SAFExtKt.getCursor(uri, this, null, null, null, null);
 ```
 
-```kt
-// Kotlin
-val cursor = uri.getCursor(this)
+Now, you can also use option parameters in Java.
+
+```java
+// Java
+Cursor cursor = SAFExtKt.getCursor(uri, this);
 ```
+
+<details>
+<summary>Decompilation:</summary>
+
+Decompile to Kotlin:
+
+```kt
+// IntelliJ API Decompiler stub source generated from a class file
+// Implementation of methods is not available
+
+package com.bluewhaleyt.file_management.saf.extension
+
+public fun android.net.Uri.getCursor(context: android.content.Context, projection: kotlin.Array<kotlin.String>? /* = compiled code */, selection: kotlin.String? /* = compiled code */, selectionArgs: kotlin.Array<kotlin.String>? /* = compiled code */, sortOrder: kotlin.String? /* = compiled code */): android.database.Cursor? { /* compiled code */ }
+```
+
+Decompile to Java:
+
+```java
+@Metadata(
+   mv = {1, 8, 0},
+   k = 2,
+   xi = 48,
+   d1 = {"\u0000\u001e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u000e\n\u0002\b\t\u001aU\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0010\b\u0002\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u00062\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u00062\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\u000b\u001a\u0012\u0010\f\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u0012\u0010\r\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u0012\u0010\u000e\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u0012\u0010\u000f\u001a\u00020\u0007*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004¨\u0006\u0010"},
+   d2 = {"getCursor", "Landroid/database/Cursor;", "Landroid/net/Uri;", "context", "Landroid/content/Context;", "projection", "", "", "selection", "selectionArgs", "sortOrder", "(Landroid/net/Uri;Landroid/content/Context;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;", "getFileContent", "getFileName", "getFileSize", "getMIMEType", "file-management_release"}
+)
+public final class SAFExtKt {
+   @Nullable
+   public static final Cursor getCursor(@NotNull Uri $this$getCursor, @NotNull Context context, @Nullable String[] projection, @Nullable String selection, @Nullable String[] selectionArgs, @Nullable String sortOrder) {
+      Intrinsics.checkNotNullParameter($this$getCursor, "<this>");
+      Intrinsics.checkNotNullParameter(context, "context");
+      return context.getContentResolver().query($this$getCursor, projection, selection, selectionArgs, sortOrder);
+   }
+
+   // $FF: synthetic method
+   public static Cursor getCursor$default(Uri var0, Context var1, String[] var2, String var3, String[] var4, String var5, int var6, Object var7) {
+      if ((var6 & 2) != 0) {
+         var2 = null;
+      }
+
+      if ((var6 & 4) != 0) {
+         var3 = null;
+      }
+
+      if ((var6 & 8) != 0) {
+         var4 = null;
+      }
+
+      if ((var6 & 16) != 0) {
+         var5 = null;
+      }
+
+      return getCursor(var0, var1, var2, var3, var4, var5);
+   }
+}
+```
+
+</details>
