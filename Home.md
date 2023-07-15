@@ -32,11 +32,14 @@ In your module `build.gradle`
 
 Latest snapshot version: [![](https://jitpack.io/v/BlueWhaleYT/WhaleUtils.svg)](https://jitpack.io/#BlueWhaleYT/WhaleUtils)
 
-Latest release version: None
-
 ```kt
 implementation("com.github.BlueWhaleYT.WhaleUtils:<module_name>:<version>")
+
+// example
+implementation("com.github.BlueWhaleYT.WhaleUtils:common:f4ee70694b")
 ```
+
+Latest release version: None
 
 Available modules
 
