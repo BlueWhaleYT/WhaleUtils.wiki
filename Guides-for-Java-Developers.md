@@ -16,7 +16,6 @@ buildscript {
 plugins {
     // ...
     id 'kotlin-android'
-    id 'org.jetbrains.kotlin.jvm'
 }
 
 dependencies {
